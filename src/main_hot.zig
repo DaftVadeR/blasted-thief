@@ -26,9 +26,14 @@ pub fn main() !void {
     try update_running_lib_path();
     try update_hot_lib_path();
     var arena = std.heap.ArenaAllocator.init(std.heap.c_allocator);
+    defer arena.deinit();
+
     var allocator = arena.allocator();
+
     rl.initWindow(640, 320, "raylib-template");
+
     defer rl.closeWindow();
+
     rl.setTargetFPS(60);
 
     load_lib() catch unreachable;
@@ -44,9 +49,6 @@ pub fn main() !void {
             std.debug.print("reload failed with: {any}\n", .{err});
         };
     }
-
-    rl.closeWindow();
-    arena.deinit();
 }
 
 fn load_lib() !void {
